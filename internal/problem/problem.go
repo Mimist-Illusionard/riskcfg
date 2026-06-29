@@ -9,9 +9,9 @@ import (
 type Severity string
 
 const (
-	SeverityLow    Severity = "LOW"
-	SeverityMedium Severity = "MEDIUM"
 	SeverityHigh   Severity = "HIGH"
+	SeverityMedium Severity = "MEDIUM"
+	SeverityLow    Severity = "LOW"
 )
 
 type Problem struct {

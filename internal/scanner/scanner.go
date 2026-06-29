@@ -8,6 +8,7 @@ import (
 	"github.com/Mimist-Illusionard/riskcfg/internal/rules"
 )
 
+// Scan cfgtree.Node and filter founded problems by problem.Severity (HIGH, MEDIUM, LOW)
 func Scan(r *rules.Registry, tree *cfgtree.Node) []problem.Problem {
 	problems := r.Check(tree)
 	return filterProblems(problems)
