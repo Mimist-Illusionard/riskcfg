@@ -11,6 +11,7 @@ server:
   read_timeout: "10s"
   write_timeout: "10s"
   idle_timeout: "60s"
+  digest-algorithm: MD5
   https:
     enabled: false
 

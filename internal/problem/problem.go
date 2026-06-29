@@ -15,6 +15,7 @@ const (
 )
 
 type Problem struct {
+	ID             string
 	Path           string
 	Item           string
 	Severity       Severity
@@ -23,11 +24,12 @@ type Problem struct {
 }
 
 func (p *Problem) String() string {
-	return fmt.Sprintf("%s: (%s) %s. %s", p.Severity, p.Path, p.Description, p.Recommendation)
+	return fmt.Sprintf("%s: (%s) %s. %s. [%s]", p.Severity, p.Path, p.Description, p.Recommendation, p.ID)
 }
 
-func New(node *cfgtree.Node, s Severity, desc, recmd string) *Problem {
+func New(node *cfgtree.Node, s Severity, id, desc, recmd string) *Problem {
 	return &Problem{
+		ID:             id,
 		Path:           node.Path,
 		Item:           node.Key,
 		Severity:       s,

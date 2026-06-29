@@ -1,12 +1,18 @@
 package rules
 
 import (
+	"fmt"
+
 	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 )
 
 // DebugEnableRule finds all debug values in the configuration file
 type DebugEnableRule struct{}
+
+func (r DebugEnableRule) ID() string {
+	return "DEBUG_ENABLED"
+}
 
 func (r DebugEnableRule) Description() string {
 	return "Enabled debug mode"
@@ -20,9 +26,10 @@ func (r DebugEnableRule) Check(node *cfgtree.Node) []problem.Problem {
 	problems := make([]problem.Problem, 0)
 
 	cfgtree.Walk(node, func(n *cfgtree.Node) {
-		if debugKey(node.Key) && n.Value == true || n.Value == "debug" {
+		if debugKey(n.Key) && n.Value == true || fmt.Sprint(n.Value) == "debug" {
 			problems = append(problems, *problem.New(n,
 				problem.SeverityLow,
+				r.ID(),
 				r.Description(),
 				r.Recommendation(),
 			))

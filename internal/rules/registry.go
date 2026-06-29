@@ -51,5 +51,8 @@ func (r *Registry) Check(n *cfgtree.Node) []problem.Problem {
 func DefaultRegistry() []Rule {
 	return []Rule{
 		DebugEnableRule{},
+		PasswordOpenRule{},
+		TLSDisableRule{},
+		WeakAlgorithmRule{},
 	}
 }
