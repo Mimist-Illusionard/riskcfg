@@ -1,0 +1,27 @@
+package parser
+
+import (
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
+)
+
+// Parse parses file by path and returns structure of cfgtree.Node
+// uses parser implementations like ParserYAML or ParserJSON
+// for handling parsing logic
+func Parse(path string) (*cfgtree.Node, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+
+	switch {
+	case strings.HasSuffix(path, ".yaml") || strings.HasSuffix(path, ".yml"):
+		return ParseYAML(data)
+
+	default:
+		return nil, fmt.Errorf("unsupported file format: %s", path)
+	}
+}

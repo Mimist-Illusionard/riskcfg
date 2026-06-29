@@ -1,0 +1,34 @@
+package cfgtree
+
+import "fmt"
+
+// Build Node with all children recursively
+func Build(path, key string, value any) *Node {
+
+	node := &Node{
+		Path:  path,
+		Key:   key,
+		Value: value,
+	}
+
+	switch v := value.(type) {
+	case map[string]any:
+		for childk, childv := range v {
+			childPath := childk
+			if path != "" {
+				childPath = path + "/" + childPath
+			}
+
+			child := Build(childPath, childk, childv)
+			node.Children = append(node.Children, child)
+		}
+	case []any:
+		for childk, childv := range v {
+			childPath := fmt.Sprintf("%s[%d]", path, childk)
+			child := Build(childPath, "", childv)
+			node.Children = append(node.Children, child)
+		}
+	}
+
+	return node
+}
