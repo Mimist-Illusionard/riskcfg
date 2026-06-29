@@ -21,7 +21,6 @@ type Node struct {
 	Key      string
 	Value    any
 	Kind     Kind
-	Line     int
 	Children []*Node
 }
 

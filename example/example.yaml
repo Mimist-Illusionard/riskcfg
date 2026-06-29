@@ -11,7 +11,6 @@ server:
   read_timeout: "10s"
   write_timeout: "10s"
   idle_timeout: "60s"
-
   https:
     enabled: false
 
@@ -36,7 +35,6 @@ redis:
 
 auth:
   enabled: true
-
   jwt:
     issuer: "booking-api"
     access_token_ttl: "24h"
@@ -71,7 +69,6 @@ logging:
   level: "debug"
   format: "json"
   output: "stdout"
-
   log_requests: true
   log_request_body: true
   log_response_body: false

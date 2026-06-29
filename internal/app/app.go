@@ -5,6 +5,8 @@ import (
 	"fmt"
 
 	"github.com/Mimist-Illusionard/riskcfg/internal/parser"
+	"github.com/Mimist-Illusionard/riskcfg/internal/rules"
+	"github.com/Mimist-Illusionard/riskcfg/internal/scanner"
 )
 
 func Run(args []string) error {
@@ -24,7 +26,13 @@ func Run(args []string) error {
 		return err
 	}
 
-	fmt.Println(tree.String())
+	r := rules.NewRegistry()
+	r.RegisterRules(rules.DefaultRegistry())
+	p := scanner.Scan(r, tree)
+
+	for _, problem := range p {
+		fmt.Println(problem.String())
+	}
 
 	return nil
 }
