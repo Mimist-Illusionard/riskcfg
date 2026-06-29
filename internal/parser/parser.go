@@ -1,6 +1,8 @@
 package parser
 
 import (
+	"bytes"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -17,6 +19,7 @@ func Parse(path string) (*cfgtree.Node, error) {
 		return nil, err
 	}
 
+	//TODO(Ilya): Don't forger to implement json parser
 	switch {
 	case strings.HasSuffix(path, ".yaml") || strings.HasSuffix(path, ".yml"):
 		return ParseYAML(data)
@@ -24,4 +27,14 @@ func Parse(path string) (*cfgtree.Node, error) {
 	default:
 		return nil, fmt.Errorf("unsupported file format: %s", path)
 	}
+}
+
+func ParseBytes(data []byte) (*cfgtree.Node, error) {
+	trimmed := bytes.TrimSpace(data)
+
+	if len(trimmed) == 0 {
+		return nil, errors.New("empty config")
+	}
+
+	return ParseYAML(data)
 }
