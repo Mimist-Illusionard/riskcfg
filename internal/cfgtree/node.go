@@ -67,21 +67,9 @@ func (node *Node) shortString() string {
 		name = "<root>"
 	}
 
-	line := ""
-	if node.Line > 0 {
-		line = fmt.Sprintf(" line=%d", node.Line)
-	}
-
 	if len(node.Children) > 0 {
-		return fmt.Sprintf("%s kind=%s path=%q%s", name, node.Kind, node.Path, line)
+		return fmt.Sprintf("%s (%s)", name, node.Kind)
 	}
 
-	return fmt.Sprintf(
-		"%s kind=%s path=%q value=%v%s",
-		name,
-		node.Kind,
-		node.Path,
-		node.Value,
-		line,
-	)
+	return fmt.Sprintf("%s (%s) = %v", name, node.Kind, node.Value)
 }

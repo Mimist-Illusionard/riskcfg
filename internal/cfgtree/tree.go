@@ -9,6 +9,7 @@ func Build(path, key string, value any) *Node {
 		Path:  path,
 		Key:   key,
 		Value: value,
+		Kind:  kind(value),
 	}
 
 	switch v := value.(type) {
@@ -31,4 +32,23 @@ func Build(path, key string, value any) *Node {
 	}
 
 	return node
+}
+
+func kind(value any) Kind {
+	switch value.(type) {
+	case map[string]any:
+		return KindObject
+	case []any:
+		return KindArray
+	case string:
+		return KindString
+	case bool:
+		return KindBool
+	case int, int64, float64:
+		return KindNumber
+	case nil:
+		return KindNull
+	default:
+		return KindString
+	}
 }
