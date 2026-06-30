@@ -7,7 +7,7 @@ import (
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 )
 
-// TLSDisableRule finds all debug values in the configuration file
+// TLSDisableRule finds all disables of tls in the configuration file
 type TLSDisableRule struct{}
 
 func (r TLSDisableRule) ID() string {

@@ -7,7 +7,7 @@ import (
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 )
 
-// DebugEnableRule finds all debug values in the configuration file
+// DebugEnableRule finds all allowed debug values in the configuration file
 type DebugEnableRule struct{}
 
 func (r DebugEnableRule) ID() string {

@@ -7,6 +7,8 @@ import (
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 )
 
+// Registry contains all registered rules
+// and allow to Check input cfgtree.Node by rules
 type Registry struct {
 	rules []Rule
 }
