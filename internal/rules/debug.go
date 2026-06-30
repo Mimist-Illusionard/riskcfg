@@ -15,7 +15,7 @@ func (r DebugEnableRule) ID() string {
 }
 
 func (r DebugEnableRule) Description() string {
-	return "Enabled debug mode"
+	return "Debug mode enabled"
 }
 
 func (r DebugEnableRule) Recommendation() string {

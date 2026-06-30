@@ -15,7 +15,7 @@ func (r WeakAlgorithmRule) ID() string {
 }
 
 func (r WeakAlgorithmRule) Description() string {
-	return "Used weak algorithm"
+	return "Weak algorithm is used"
 }
 
 func (r WeakAlgorithmRule) Recommendation() string {
