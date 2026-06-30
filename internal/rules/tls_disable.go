@@ -41,7 +41,7 @@ func (r TLSDisableRule) Check(node *cfgtree.Node) []problem.Problem {
 
 func tlsKey(key string) bool {
 	switch key {
-	case "tls":
+	case "tls", "sslmode":
 		return true
 	default:
 		return false

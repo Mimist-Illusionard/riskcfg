@@ -1,0 +1,129 @@
+{
+  "app": {
+    "name": "booking-api",
+    "env": "production",
+    "version": "1.4.2",
+    "debug": true,
+    "timezone": "UTC"
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "read_timeout": "10s",
+    "write_timeout": "10s",
+    "idle_timeout": "60s",
+    "digest-algorithm": "MD5",
+    "https": {
+      "enabled": false
+    }
+  },
+  "database": {
+    "driver": "postgres",
+    "host": "postgres",
+    "port": 5432,
+    "name": "booking",
+    "user": "postgres",
+    "password": "postgres",
+    "sslmode": "disable",
+    "max_open_conns": 20,
+    "max_idle_conns": 10,
+    "conn_max_lifetime": "30m"
+  },
+  "redis": {
+    "host": "redis",
+    "port": 6379,
+    "db": 0,
+    "password": "",
+    "tls": false
+  },
+  "auth": {
+    "enabled": true,
+    "jwt": {
+      "issuer": "booking-api",
+      "access_token_ttl": "24h",
+      "refresh_token_ttl": "2160h",
+      "signing_method": "HS256",
+      "secret": "secret"
+    }
+  },
+  "session": {
+    "cookie_name": "booking_session",
+    "secure": false,
+    "http_only": true,
+    "same_site": "lax",
+    "ttl": "24h"
+  },
+  "cors": {
+    "enabled": true,
+    "allowed_origins": [
+      "*"
+    ],
+    "allowed_methods": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+    ],
+    "allowed_headers": [
+      "Authorization",
+      "Content-Type"
+    ],
+    "allow_credentials": true,
+    "max_age": "12h"
+  },
+  "logging": {
+    "level": "debug",
+    "format": "json",
+    "output": "stdout",
+    "log_requests": true,
+    "log_request_body": true,
+    "log_response_body": false,
+    "log_headers": true,
+    "log_cookies": false
+  },
+  "uploads": {
+    "enabled": true,
+    "max_file_size": "100MB",
+    "storage": "local",
+    "path": "/var/www/public/uploads",
+    "allowed_extensions": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".pdf",
+      ".zip"
+    ],
+    "public_access": true
+  },
+  "rate_limit": {
+    "enabled": false
+  },
+  "admin": {
+    "enabled": true,
+    "path": "/admin",
+    "auth_required": true,
+    "allowed_ips": [
+      "0.0.0.0/0"
+    ]
+  },
+  "swagger": {
+    "enabled": true,
+    "path": "/swagger"
+  },
+  "metrics": {
+    "enabled": true,
+    "path": "/metrics",
+    "auth_required": false
+  },
+  "healthcheck": {
+    "enabled": true,
+    "path": "/health",
+    "expose_details": true
+  },
+  "features": {
+    "registration_enabled": true,
+    "email_confirmation_required": false,
+    "maintenance_mode": false
+  }
+}
