@@ -3,8 +3,8 @@ package rules
 import (
 	"fmt"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
 // WeakAlgorithmRule finds all algorithms that is weak or need not be used
@@ -22,10 +22,10 @@ func (r WeakAlgorithmRule) Recommendation() string {
 	return "Use stronger algorithm like AES-256, RSA-4096, or SHA-3"
 }
 
-func (r WeakAlgorithmRule) Check(node *cfgtree.Node) []problem.Problem {
+func (r WeakAlgorithmRule) Check(node *tree.Node) []problem.Problem {
 	problems := make([]problem.Problem, 0)
 
-	cfgtree.Walk(node, func(n *cfgtree.Node) {
+	tree.Walk(node, func(n *tree.Node) {
 		if algorithmKey(n.Key) && isWeakAlgorithms(fmt.Sprint(n.Value)) {
 			problems = append(problems, *problem.New(n,
 				problem.SeverityHigh,

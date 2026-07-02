@@ -1,4 +1,4 @@
-package cfgtree
+package tree
 
 func Walk(n *Node, visit func(n *Node)) {
 	if n == nil {

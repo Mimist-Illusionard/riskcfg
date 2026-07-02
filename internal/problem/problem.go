@@ -3,7 +3,7 @@ package problem
 import (
 	"fmt"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
 type Severity string
@@ -28,7 +28,7 @@ func (p *Problem) String() string {
 }
 
 // New returns problem with passed params
-func New(node *cfgtree.Node, s Severity, id, desc, recmd string) *Problem {
+func New(node *tree.Node, s Severity, id, desc, recmd string) *Problem {
 	return &Problem{
 		ID:             id,
 		Path:           node.Path,

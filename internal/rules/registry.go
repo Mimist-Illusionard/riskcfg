@@ -3,12 +3,12 @@ package rules
 import (
 	"slices"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
 // Registry contains all registered rules
-// and allow to Check input cfgtree.Node by rules
+// and allow to Check input tree.Node by rules
 type Registry struct {
 	rules []Rule
 }
@@ -37,7 +37,7 @@ func (r *Registry) Register(rule Rule) {
 }
 
 // Check iterates over all registered rules and return list of problems
-func (r *Registry) Check(n *cfgtree.Node) []problem.Problem {
+func (r *Registry) Check(n *tree.Node) []problem.Problem {
 	problems := make([]problem.Problem, 0)
 	for _, rule := range r.rules {
 		probs := rule.Check(n)

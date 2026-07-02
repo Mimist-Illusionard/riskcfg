@@ -3,8 +3,8 @@ package rules
 import (
 	"fmt"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
 // TLSDisableRule finds all disables of tls in the configuration file
@@ -22,10 +22,10 @@ func (r TLSDisableRule) Recommendation() string {
 	return "Enable TLS"
 }
 
-func (r TLSDisableRule) Check(node *cfgtree.Node) []problem.Problem {
+func (r TLSDisableRule) Check(node *tree.Node) []problem.Problem {
 	problems := make([]problem.Problem, 0)
 
-	cfgtree.Walk(node, func(n *cfgtree.Node) {
+	tree.Walk(node, func(n *tree.Node) {
 		if tlsKey(n.Key) && (fmt.Sprint(n.Value) == "disable" || fmt.Sprint(n.Value) == "false") {
 			problems = append(problems, *problem.New(n,
 				problem.SeverityHigh,

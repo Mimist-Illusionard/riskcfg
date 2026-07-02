@@ -7,13 +7,13 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
-// Parse parses file by path and returns structure of cfgtree.Node
+// Parse parses file by path and returns structure of tree.Node
 // uses parser implementations like ParserYAML or ParserJSON
 // for handling parsing logic
-func Parse(path string) (*cfgtree.Node, error) {
+func Parse(path string) (*tree.Node, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -29,8 +29,8 @@ func Parse(path string) (*cfgtree.Node, error) {
 	}
 }
 
-// ParseBytes parses file by path and returns structure of cfgtree.Node
-func ParseBytes(data []byte) (*cfgtree.Node, error) {
+// ParseBytes parses file by path and returns structure of tree.Node
+func ParseBytes(data []byte) (*tree.Node, error) {
 	trimmed := bytes.TrimSpace(data)
 
 	if len(trimmed) == 0 {

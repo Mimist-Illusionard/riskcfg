@@ -1,4 +1,4 @@
-package scanner
+package cli
 
 import (
 	"bufio"
@@ -7,13 +7,13 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
 	"github.com/Mimist-Illusionard/riskcfg/internal/parser"
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 	"github.com/Mimist-Illusionard/riskcfg/internal/rules"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
-func RunStdin(silent bool) error {
+func Run(silent bool) error {
 	input := bufio.NewScanner(os.Stdin)
 
 	input.Buffer(make([]byte, 1024), 1024*1024)
@@ -69,7 +69,7 @@ func RunStdin(silent bool) error {
 	}
 }
 
-func ScanTree(tree *cfgtree.Node) []problem.Problem {
+func ScanTree(tree *tree.Node) []problem.Problem {
 	r := rules.NewRegistry()
 	r.RegisterRules(rules.DefaultRegistry())
 
@@ -90,8 +90,8 @@ func analyzeInput(data []byte, silent bool) error {
 		return nil
 	}
 
-	for _, problem := range problems {
-		fmt.Println(problem.String())
+	for _, p := range problems {
+		fmt.Println(p.String())
 	}
 
 	if !silent {

@@ -1,15 +1,15 @@
-package scanner
+package cli
 
 import (
 	"sort"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 	"github.com/Mimist-Illusionard/riskcfg/internal/rules"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
-// Scan cfgtree.Node and filter founded problems by problem.Severity (HIGH, MEDIUM, LOW)
-func Scan(r *rules.Registry, tree *cfgtree.Node) []problem.Problem {
+// Scan tree.Node and filter founded problems by problem.Severity (HIGH, MEDIUM, LOW)
+func Scan(r *rules.Registry, tree *tree.Node) []problem.Problem {
 	problems := r.Check(tree)
 	return filterProblems(problems)
 }

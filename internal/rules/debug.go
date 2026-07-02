@@ -3,8 +3,8 @@ package rules
 import (
 	"fmt"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
 // DebugEnableRule finds all allowed debug values in the configuration file
@@ -22,10 +22,10 @@ func (r DebugEnableRule) Recommendation() string {
 	return "Disable debug mode in production configuration"
 }
 
-func (r DebugEnableRule) Check(node *cfgtree.Node) []problem.Problem {
+func (r DebugEnableRule) Check(node *tree.Node) []problem.Problem {
 	problems := make([]problem.Problem, 0)
 
-	cfgtree.Walk(node, func(n *cfgtree.Node) {
+	tree.Walk(node, func(n *tree.Node) {
 		if debugKey(n.Key) && n.Value == true || fmt.Sprint(n.Value) == "debug" {
 			problems = append(problems, *problem.New(n,
 				problem.SeverityLow,

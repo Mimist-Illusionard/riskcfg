@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Mimist-Illusionard/riskcfg/internal/cfgtree"
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
+	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
 // PasswordOpenRule finds all unshielded password values in the configuration file
@@ -23,10 +23,10 @@ func (r PasswordOpenRule) Recommendation() string {
 	return "Use methods of shielding or export keys into Vaults"
 }
 
-func (r PasswordOpenRule) Check(node *cfgtree.Node) []problem.Problem {
+func (r PasswordOpenRule) Check(node *tree.Node) []problem.Problem {
 	problems := make([]problem.Problem, 0)
 
-	cfgtree.Walk(node, func(n *cfgtree.Node) {
+	tree.Walk(node, func(n *tree.Node) {
 
 		if passwordKey(n.Key) && !strings.Contains(fmt.Sprint(n.Value), "${") {
 			problems = append(problems, *problem.New(n,

@@ -1,4 +1,4 @@
-package cfgtree
+package tree
 
 import (
 	"fmt"
