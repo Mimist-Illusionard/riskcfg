@@ -10,7 +10,9 @@ import (
 )
 
 func Serve(r *rules.Registry, port string) error {
-	s := grpc.NewServer()
+	s := grpc.NewServer(
+		grpc.UnaryInterceptor(logInterceptor))
+
 	riskcfgv1.RegisterRuleCheckerServiceServer(s, NewRuleChecker(r))
 
 	listener, err := net.Listen("tcp", ":"+port)

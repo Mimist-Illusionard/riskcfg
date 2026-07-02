@@ -12,6 +12,8 @@ import (
 	"github.com/Mimist-Illusionard/riskcfg/internal/transport/http"
 )
 
+var ErrCfg = errors.New("file path is required")
+
 func Run(cfg *config.Config) error {
 	r := rules.NewRegistry(nil)
 
@@ -23,6 +25,10 @@ func Run(cfg *config.Config) error {
 	}
 	if cfg.GrpcPort != "" {
 		return grpc.Serve(r, cfg.GrpcPort)
+	}
+
+	if cfg.File == "" {
+		return ErrCfg
 	}
 
 	tree, err := parser.Parse(cfg.File)

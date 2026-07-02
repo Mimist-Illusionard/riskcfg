@@ -16,8 +16,7 @@ var readStdin bool
 var httpPort string
 var gRPCPort string
 
-var ErrCfg = errors.New("config file path is required")
-var ErrFile = errors.New("need file path or use -s, -http flags")
+var ErrFile = errors.New("file path is required or use --silent, --http, --grpc flags")
 
 func main() {
 	fs := flag.NewFlagSet("riskcfg", flag.ContinueOnError)
@@ -26,17 +25,11 @@ func main() {
 	fs.BoolVar(&silent, "silent", false, "no exit on error")
 	fs.BoolVar(&readStdin, "stdin", false, "read configuration from stdin")
 
-	fs.StringVar(&httpPort, "http", "", "starts as http server")
-	fs.StringVar(&gRPCPort, "grpc", "", "starts as gRPC server")
+	fs.StringVar(&httpPort, "http", "", "starts as http server (need port)")
+	fs.StringVar(&gRPCPort, "grpc", "", "starts as gRPC server (need port)")
 
 	if err := fs.Parse(os.Args[1:]); err != nil {
 		fmt.Fprintln(os.Stderr, ErrFile)
-		return
-	}
-
-	//TODO(Ilya): Change this to more elegant way
-	if fs.NArg() == 0 && httpPort == "" && gRPCPort == "" && readStdin == false {
-		fmt.Fprintln(os.Stderr, ErrCfg)
 		return
 	}
 
