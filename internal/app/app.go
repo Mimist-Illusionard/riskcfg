@@ -7,11 +7,19 @@ import (
 	"github.com/Mimist-Illusionard/riskcfg/internal/cli"
 	"github.com/Mimist-Illusionard/riskcfg/internal/config"
 	"github.com/Mimist-Illusionard/riskcfg/internal/parser"
+	"github.com/Mimist-Illusionard/riskcfg/internal/rules"
+	"github.com/Mimist-Illusionard/riskcfg/internal/transport/http"
 )
 
 func Run(cfg *config.Config) error {
+	r := rules.NewRegistry(nil)
+
 	if cfg.Stdin {
-		return cli.Run(cfg.Silent)
+		return cli.Run(r, cfg.Silent)
+	}
+
+	if cfg.HttpPort != "" {
+		return http.Serve(r, cfg.HttpPort)
 	}
 
 	tree, err := parser.Parse(cfg.File)
@@ -19,7 +27,7 @@ func Run(cfg *config.Config) error {
 		return err
 	}
 
-	problems := cli.ScanTree(tree)
+	problems := r.Scan(tree)
 
 	for _, problem := range problems {
 		fmt.Println(problem.String())

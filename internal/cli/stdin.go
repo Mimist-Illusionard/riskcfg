@@ -8,14 +8,11 @@ import (
 	"strings"
 
 	"github.com/Mimist-Illusionard/riskcfg/internal/parser"
-	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 	"github.com/Mimist-Illusionard/riskcfg/internal/rules"
-	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
 )
 
-func Run(silent bool) error {
+func Run(r *rules.Registry, silent bool) error {
 	input := bufio.NewScanner(os.Stdin)
-
 	input.Buffer(make([]byte, 1024), 1024*1024)
 
 	var buffer bytes.Buffer
@@ -29,7 +26,7 @@ func Run(silent bool) error {
 
 		if !input.Scan() {
 			if buffer.Len() > 0 {
-				err := analyzeInput(buffer.Bytes(), silent)
+				err := analyzeInput(r, buffer.Bytes(), silent)
 				if err != nil && !silent {
 					return err
 				}
@@ -53,7 +50,7 @@ func Run(silent bool) error {
 				continue
 			}
 
-			err := analyzeInput(buffer.Bytes(), silent)
+			err := analyzeInput(r, buffer.Bytes(), silent)
 			if err != nil && !silent {
 				return err
 			}
@@ -69,21 +66,14 @@ func Run(silent bool) error {
 	}
 }
 
-func ScanTree(tree *tree.Node) []problem.Problem {
-	r := rules.NewRegistry()
-	r.RegisterRules(rules.DefaultRegistry())
-
-	return Scan(r, tree)
-}
-
-func analyzeInput(data []byte, silent bool) error {
+func analyzeInput(r *rules.Registry, data []byte, silent bool) error {
 	tree, err := parser.ParseBytes(data)
 	if err != nil {
 		fmt.Printf("[PARSE ERROR] %v\n", err)
 		return nil
 	}
 
-	problems := ScanTree(tree)
+	problems := r.Scan(tree)
 
 	if len(problems) == 0 {
 		fmt.Println("No problems found.")

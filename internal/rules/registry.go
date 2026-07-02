@@ -2,6 +2,7 @@ package rules
 
 import (
 	"slices"
+	"sort"
 
 	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 	"github.com/Mimist-Illusionard/riskcfg/internal/tree"
@@ -14,8 +15,12 @@ type Registry struct {
 }
 
 // NewRegistry creates Registry to manage rules
-func NewRegistry() *Registry {
-	return &Registry{rules: make([]Rule, 0)}
+func NewRegistry(r []Rule) *Registry {
+	if len(r) == 0 {
+		return &Registry{rules: DefaultRegistry()}
+	}
+
+	return &Registry{rules: r}
 }
 
 // RegisterRules allows to register multiple rules
@@ -45,6 +50,22 @@ func (r *Registry) Check(n *tree.Node) []problem.Problem {
 			problems = append(problems, prob)
 		}
 	}
+
+	return problems
+}
+
+// TODO(Ilya): Maybe this method needs context for interrupt
+
+// Scan tree.Node and filter founded problems by problem.Severity (HIGH, MEDIUM, LOW)
+func (r *Registry) Scan(tree *tree.Node) []problem.Problem {
+	problems := r.Check(tree)
+	return filterProblems(problems)
+}
+
+func filterProblems(problems []problem.Problem) []problem.Problem {
+	sort.Slice(problems, func(i, j int) bool {
+		return problems[i].Severity < problems[j].Severity
+	})
 
 	return problems
 }
