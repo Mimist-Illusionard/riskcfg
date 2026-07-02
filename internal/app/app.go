@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"errors"
 	"fmt"
 
@@ -31,12 +32,14 @@ func Run(cfg *config.Config) error {
 		return ErrCfg
 	}
 
-	tree, err := parser.Parse(cfg.File)
+	ctx := context.Background()
+
+	tree, err := parser.Parse(ctx, cfg.File)
 	if err != nil {
 		return err
 	}
 
-	problems := r.Scan(tree)
+	problems := r.Scan(ctx, tree)
 
 	for _, problem := range problems {
 		fmt.Println(problem.String())

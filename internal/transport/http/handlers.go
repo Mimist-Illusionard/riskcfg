@@ -36,14 +36,14 @@ func registerHandlers(r *rules.Registry) http.Handler {
 			return
 		}
 
-		tree, err := parser.ParseBytes(b)
+		tree, err := parser.ParseBytes(r.Context(), b)
 		if err != nil {
 			w.WriteHeader(http.StatusBadRequest)
 			json.NewEncoder(w).Encode(map[string]string{"error": ErrParseTree.Error()})
 			return
 		}
 
-		res := problem.ConvertToArray(registry.Check(tree))
+		res := problem.ConvertToArray(registry.Check(r.Context(), tree))
 
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(map[string]interface{}{"problems": res})

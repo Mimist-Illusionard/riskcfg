@@ -2,6 +2,7 @@ package parser
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -13,7 +14,7 @@ import (
 // Parse parses file by path and returns structure of tree.Node
 // uses parser implementations like ParserYAML or ParserJSON
 // for handling parsing logic
-func Parse(path string) (*tree.Node, error) {
+func Parse(ctx context.Context, path string) (*tree.Node, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -21,16 +22,16 @@ func Parse(path string) (*tree.Node, error) {
 
 	switch {
 	case strings.HasSuffix(path, ".yaml") || strings.HasSuffix(path, ".yml"):
-		return ParseYAML(data)
+		return ParseYAML(ctx, data)
 	case strings.HasSuffix(path, ".json"):
-		return ParseJSON(data)
+		return ParseJSON(ctx, data)
 	default:
 		return nil, fmt.Errorf("unsupported file format: %s", path)
 	}
 }
 
 // ParseBytes parses file by path and returns structure of tree.Node
-func ParseBytes(data []byte) (*tree.Node, error) {
+func ParseBytes(ctx context.Context, data []byte) (*tree.Node, error) {
 	trimmed := bytes.TrimSpace(data)
 
 	if len(trimmed) == 0 {
@@ -38,8 +39,8 @@ func ParseBytes(data []byte) (*tree.Node, error) {
 	}
 
 	if trimmed[0] == '{' {
-		return ParseJSON(data)
+		return ParseJSON(ctx, data)
 	}
 
-	return ParseYAML(data)
+	return ParseYAML(ctx, data)
 }

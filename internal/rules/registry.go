@@ -1,6 +1,7 @@
 package rules
 
 import (
+	"context"
 	"slices"
 	"sort"
 
@@ -42,9 +43,13 @@ func (r *Registry) Register(rule Rule) {
 }
 
 // Check iterates over all registered rules and return list of problems
-func (r *Registry) Check(n *tree.Node) []problem.Problem {
+func (r *Registry) Check(ctx context.Context, n *tree.Node) []problem.Problem {
 	problems := make([]problem.Problem, 0)
 	for _, rule := range r.rules {
+		if err := ctx.Err(); err != nil {
+			return nil
+		}
+
 		p := rule.Check(n)
 		for _, prob := range p {
 			problems = append(problems, prob)
@@ -54,15 +59,17 @@ func (r *Registry) Check(n *tree.Node) []problem.Problem {
 	return problems
 }
 
-// TODO(Ilya): Maybe this method needs context for interrupt
-
 // Scan tree.Node and filter founded problems by problem.Severity (HIGH, MEDIUM, LOW)
-func (r *Registry) Scan(tree *tree.Node) []problem.Problem {
-	problems := r.Check(tree)
-	return filterProblems(problems)
+func (r *Registry) Scan(ctx context.Context, tree *tree.Node) []problem.Problem {
+	problems := r.Check(ctx, tree)
+	return filterProblems(ctx, problems)
 }
 
-func filterProblems(problems []problem.Problem) []problem.Problem {
+func filterProblems(ctx context.Context, problems []problem.Problem) []problem.Problem {
+	if err := ctx.Err(); err != nil {
+		return nil
+	}
+
 	sort.Slice(problems, func(i, j int) bool {
 		return problems[i].Severity < problems[j].Severity
 	})

@@ -1,9 +1,15 @@
 package tree
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
 // Build Node with all children recursively
-func Build(path, key string, value any) *Node {
+func Build(ctx context.Context, path, key string, value any) *Node {
+	if err := ctx.Err(); err != nil {
+		return nil
+	}
 
 	node := &Node{
 		Path:  path,
@@ -20,13 +26,13 @@ func Build(path, key string, value any) *Node {
 				childPath = path + "/" + childPath
 			}
 
-			child := Build(childPath, childk, childv)
+			child := Build(ctx, childPath, childk, childv)
 			node.Children = append(node.Children, child)
 		}
 	case []any:
 		for childk, childv := range v {
 			childPath := fmt.Sprintf("%s[%d]", path, childk)
-			child := Build(childPath, "", childv)
+			child := Build(ctx, childPath, "", childv)
 			node.Children = append(node.Children, child)
 		}
 	}
