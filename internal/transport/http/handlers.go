@@ -42,10 +42,18 @@ func registerHandlers(r *rules.Registry) http.Handler {
 			return
 		}
 
-		p := registry.Scan(tree)
+		problems := registry.Scan(tree)
+
+		res := make([]string, 0)
+		for _, p := range problems {
+			res = append(res, p.String())
+		}
+
 		w.WriteHeader(http.StatusOK)
-		json.NewEncoder(w).Encode(map[string]interface{}{"problems": p})
+		json.NewEncoder(w).Encode(map[string]interface{}{"problems": res})
 	})
 
-	return mux
+	h := logMiddleware(mux)
+
+	return h
 }

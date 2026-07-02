@@ -45,8 +45,8 @@ func (r *Registry) Register(rule Rule) {
 func (r *Registry) Check(n *tree.Node) []problem.Problem {
 	problems := make([]problem.Problem, 0)
 	for _, rule := range r.rules {
-		probs := rule.Check(n)
-		for _, prob := range probs {
+		p := rule.Check(n)
+		for _, prob := range p {
 			problems = append(problems, prob)
 		}
 	}
