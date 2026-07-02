@@ -10,9 +10,10 @@ It detects risky options such as enabled debug mode, weak secrets or disabled au
 ## Features
 - YAML and JSON configuration analysis;
 - detection of potentially unsafe settings;
-- CLI support;
 - reading configuration from a file;
-- reading configuration from stdin;
+- stdin support;
+- http server support;
+- gRPC server support.
 
 ## Example Issue
 
