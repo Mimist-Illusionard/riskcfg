@@ -1,4 +1,7 @@
 # riskcfg
+
+![banner](documentation/banner.png)
+
 riskcfg is a CLI utility for analyzing web application configuration files and detecting potentially unsafe settings.
 
 The project is designed for static analysis of YAML and JSON configuration files. 
@@ -80,10 +83,12 @@ If you only want to print the issues without returning an error, use the --silen
 
 ## Available Flags
 
-| Flag         | Description                                              |
-|--------------|----------------------------------------------------------|
-| -s, --silent | Do not exit with an error if issues are found            |
-| --stdin      | Read configuration from standard input instead of a file |
+| Flag          | Description                                              |
+|---------------|----------------------------------------------------------|
+| -s, --silent  | Do not exit with an error if issues are found            |
+| --stdin       | Read configuration from standard input instead of a file |
+| --http <port> | Start utility as HTTP server                             |
+| --grpc <port> | Start utility as gRPC server                             |
 
 ## Supported Formats
 
@@ -93,5 +98,7 @@ Currently supported formats:
 
 ## Roadmap
 
-Currently, riskcfg only supports CLI interaction. 
+riskcfg supports CLI, HTTP and gRPC interaction. 
 The next step is to implement an http or gRPC server with an expanded pool of rules.
+
+Recursive analyze directory with several configs and access check rights by os.Stat.
