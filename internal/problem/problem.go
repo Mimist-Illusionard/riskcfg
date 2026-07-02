@@ -38,3 +38,12 @@ func New(node *tree.Node, s Severity, id, desc, recmd string) *Problem {
 		Recommendation: recmd,
 	}
 }
+
+func ConvertToArray(problems []Problem) []string {
+	res := make([]string, 0)
+	for _, p := range problems {
+		res = append(res, p.String())
+	}
+
+	return res
+}

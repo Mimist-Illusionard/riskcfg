@@ -21,6 +21,6 @@ func Serve(r *rules.Registry, port string) error {
 	mux := registerHandlers(r)
 	s.Handler = mux
 
-	log.Printf("Listening on port %s", port)
+	log.Printf("http server listening on port :%s", port)
 	return s.ListenAndServe()
 }

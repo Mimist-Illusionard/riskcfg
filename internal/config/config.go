@@ -6,8 +6,9 @@ type Config struct {
 	File   string
 
 	HttpPort string
+	GrpcPort string
 }
 
-func New(silent, stdin bool, httPort, file string) *Config {
-	return &Config{silent, stdin, file, httPort}
+func New(silent, stdin bool, httPort, gRPCPort, file string) *Config {
+	return &Config{silent, stdin, file, httPort, gRPCPort}
 }

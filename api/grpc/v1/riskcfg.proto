@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+// protoc --go_out=. --go-grpc_out=. --go-grpc_opt=paths=source_relative --go_opt=paths=source_relative *.proto
+
+package riskcfg.v1;
+
+option go_package = "github.com/Mimist-Illusionard/riskcfg/api/grpc/proto/v1;riskcfgv1";
+
+service RuleCheckerService {
+  rpc Check(CheckRequest) returns (CheckResponse);
+}
+
+message CheckRequest {
+  bytes file = 1;
+}
+
+message CheckResponse {
+  repeated string problems = 1;
+}

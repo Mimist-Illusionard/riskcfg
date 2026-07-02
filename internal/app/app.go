@@ -8,6 +8,7 @@ import (
 	"github.com/Mimist-Illusionard/riskcfg/internal/config"
 	"github.com/Mimist-Illusionard/riskcfg/internal/parser"
 	"github.com/Mimist-Illusionard/riskcfg/internal/rules"
+	"github.com/Mimist-Illusionard/riskcfg/internal/transport/grpc"
 	"github.com/Mimist-Illusionard/riskcfg/internal/transport/http"
 )
 
@@ -17,9 +18,11 @@ func Run(cfg *config.Config) error {
 	if cfg.Stdin {
 		return cli.Run(r, cfg.Silent)
 	}
-
 	if cfg.HttpPort != "" {
 		return http.Serve(r, cfg.HttpPort)
+	}
+	if cfg.GrpcPort != "" {
+		return grpc.Serve(r, cfg.GrpcPort)
 	}
 
 	tree, err := parser.Parse(cfg.File)

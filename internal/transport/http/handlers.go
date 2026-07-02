@@ -8,6 +8,7 @@ import (
 	"net/http"
 
 	"github.com/Mimist-Illusionard/riskcfg/internal/parser"
+	"github.com/Mimist-Illusionard/riskcfg/internal/problem"
 	"github.com/Mimist-Illusionard/riskcfg/internal/rules"
 )
 
@@ -42,12 +43,7 @@ func registerHandlers(r *rules.Registry) http.Handler {
 			return
 		}
 
-		problems := registry.Scan(tree)
-
-		res := make([]string, 0)
-		for _, p := range problems {
-			res = append(res, p.String())
-		}
+		res := problem.ConvertToArray(registry.Check(tree))
 
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(map[string]interface{}{"problems": res})
