@@ -3,6 +3,7 @@ package cli
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"fmt"
 	"os"
 	"strings"
@@ -21,12 +22,13 @@ func Run(r *rules.Registry, silent bool) error {
 	fmt.Println("Enter YAML/JSON config. Empty line = analyze. Type :q to quit.")
 	fmt.Println()
 
+	ctx := context.Background()
 	for {
 		fmt.Print("> ")
 
 		if !input.Scan() {
 			if buffer.Len() > 0 {
-				err := analyzeInput(r, buffer.Bytes(), silent)
+				err := analyzeInput(ctx, r, buffer.Bytes(), silent)
 				if err != nil && !silent {
 					return err
 				}
@@ -50,7 +52,7 @@ func Run(r *rules.Registry, silent bool) error {
 				continue
 			}
 
-			err := analyzeInput(r, buffer.Bytes(), silent)
+			err := analyzeInput(ctx, r, buffer.Bytes(), silent)
 			if err != nil && !silent {
 				return err
 			}
@@ -66,14 +68,14 @@ func Run(r *rules.Registry, silent bool) error {
 	}
 }
 
-func analyzeInput(r *rules.Registry, data []byte, silent bool) error {
-	tree, err := parser.ParseBytes(data)
+func analyzeInput(ctx context.Context, r *rules.Registry, data []byte, silent bool) error {
+	tree, err := parser.ParseBytes(ctx, data)
 	if err != nil {
 		fmt.Printf("[PARSE ERROR] %v\n", err)
 		return nil
 	}
 
-	problems := r.Scan(tree)
+	problems := r.Scan(ctx, tree)
 
 	if len(problems) == 0 {
 		fmt.Println("No problems found.")
