@@ -35,7 +35,6 @@ riskcfg detect the following problems:
 HIGH: (database/sslmode) TLS is disabled by default. Enable TLS. [TLS_DISABLE]
 LOW: (app/debug) Debug mode enabled. Disable debug mode in production configuration. [DEBUG_ENABLED]
 MEDIUM: (database/password) Password is open and can be seen by everyone. Use methods of shielding or export keys into Vaults. [OPEN_PASSWORD]
-ERROR: found 3 problem(s).
 ```
 
 ## Getting started
